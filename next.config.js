@@ -9,7 +9,7 @@ const nextConfig = {
         source: "/:path((?!api(?:/|$)|\\.well-known/vercel/flags/?$).*)",
         has: [{ type: "host", value: "time2guess.vercel.app" }],
         destination: "https://time2guess.pages.dev/:path*",
-        permanent: false,
+        permanent: true,
       },
     ];
   },
