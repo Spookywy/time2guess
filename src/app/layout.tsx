@@ -1,11 +1,14 @@
 import { FallingSnow } from "@/components/fallingSnow/fallingSnow";
 import { GoogleAdSense } from "@/components/google/googleAdSense";
-import { GoogleAnalytics } from "@/components/google/googleAnalytics";
 import { FlagContextServer } from "@/flags/flagContextServer";
-import { GOOGLE_PUBLISHER_ID, GOOGLE_TAG_MANAGER_ID } from "@/utils/constants";
+import {
+  GOOGLE_ANALYTICS_ID,
+  GOOGLE_PUBLISHER_ID,
+  GOOGLE_TAG_MANAGER_ID,
+} from "@/utils/constants";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { VercelToolbar } from "@vercel/toolbar/next";
@@ -31,13 +34,18 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const isProduction = process.env.VERCEL_ENV === "production";
   const shouldInjectToolbar = process.env.NODE_ENV === "development";
 
   return (
     <html lang="en" className="h-full">
       <GoogleAdSense gpId={GOOGLE_PUBLISHER_ID} />
-      <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
-      <GoogleAnalytics />
+      {isProduction && (
+        <>
+          <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
+          <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} />
+        </>
+      )}
       <body className={`${inter.className} h-full bg-light-orange`}>
         <Statsig>
           <FlagContextServer>
