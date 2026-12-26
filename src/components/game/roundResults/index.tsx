@@ -44,7 +44,7 @@ export default function RoundResults({
 
   return (
     <div className="mx-4 mt-4 flex min-h-[calc(100%-var(--header-height))] flex-col items-center gap-3 pb-4 text-center text-2xl text-jet sm:gap-4 sm:pb-6">
-      <h1 className="text-[clamp(1.5rem,8.5vw,3.75rem)] font-extrabold leading-tight text-dark-orange sm:leading-none">
+      <h1 className="text-4xl text-dark-orange md:text-6xl font-extrabold">
         Fin de la manche {round}
       </h1>
       <div className="my-auto flex w-full max-w-2xl flex-col items-center gap-4 max-sm:[@media(max-height:659px)]:gap-2 sm:gap-5">
