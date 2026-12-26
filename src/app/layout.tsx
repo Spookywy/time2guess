@@ -1,9 +1,12 @@
 import { GoogleAdSense } from "@/components/google/googleAdSense";
-import { GoogleAnalytics } from "@/components/google/googleAnalytics";
-import { GOOGLE_PUBLISHER_ID, GOOGLE_TAG_MANAGER_ID } from "@/utils/constants";
+import {
+  GOOGLE_ANALYTICS_ID,
+  GOOGLE_PUBLISHER_ID,
+  GOOGLE_TAG_MANAGER_ID,
+} from "@/utils/constants";
 import { config } from "@fortawesome/fontawesome-svg-core";
 import "@fortawesome/fontawesome-svg-core/styles.css";
-import { GoogleTagManager } from "@next/third-parties/google";
+import { GoogleAnalytics, GoogleTagManager } from "@next/third-parties/google";
 // import { Analytics } from "@vercel/analytics/react";
 import { FallingSnow } from "@/components/fallingSnow/fallingSnow";
 import { StatsigFlagContextProvider } from "@/flags/flagContext";
@@ -31,13 +34,18 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const isProduction = process.env.CF_PAGES_BRANCH === "static-main";
   // const shouldInjectToolbar = process.env.NODE_ENV === "development";
 
   return (
     <html lang="en" className="h-full">
       <GoogleAdSense gpId={GOOGLE_PUBLISHER_ID} />
-      <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
-      <GoogleAnalytics />
+      {isProduction && (
+        <>
+          <GoogleTagManager gtmId={GOOGLE_TAG_MANAGER_ID} />
+          <GoogleAnalytics gaId={GOOGLE_ANALYTICS_ID} />
+        </>
+      )}
       <body className={`${inter.className} h-full bg-light-orange`}>
         <Statsig>
           <StatsigFlagContextProvider>
